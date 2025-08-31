@@ -1,11 +1,10 @@
 from app.database import create_tables
-from nicegui import ui
+from app.data_initialization import initialize_data
+import app.dashboard
 
 
 def startup() -> None:
     # this function is called before the first request
     create_tables()
-
-    @ui.page("/")
-    def index():
-        ui.label("🚧 Work in progress 🚧").style("font-size: 2rem; text-align: center; margin-top: 2rem")
+    initialize_data()
+    app.dashboard.create()
